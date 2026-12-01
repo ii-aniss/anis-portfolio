@@ -5,6 +5,7 @@
     const formStatus = document.getElementById('formStatus');
     const copyButtons = document.querySelectorAll('.copy-btn');
     const avatarComposite = document.getElementById('avatarComposite');
+    const taButton = document.querySelector('.badge-ta');
     const projectCards = document.querySelectorAll('.project-card');
 
     function initCopyButtons() {
@@ -119,6 +120,20 @@
         animate();
     }
 
+    function initTaButton() {
+        if (!taButton) return;
+        taButton.addEventListener('click', e => {
+            e.preventDefault();
+            const originalText = taButton.textContent;
+            taButton.textContent = 'Link pending...';
+            taButton.style.pointerEvents = 'none';
+            setTimeout(() => {
+                taButton.textContent = originalText;
+                taButton.style.pointerEvents = 'auto';
+            }, 2000);
+        });
+    }
+
     function initProjectCardTilt() {
         projectCards.forEach(card => {
             card.addEventListener('mousemove', e => {
@@ -192,6 +207,7 @@
         initContactForm();
         initScrollReveal();
         initAvatarComposite();
+        initTaButton();
         initProjectCardTilt();
         initNavbarScroll();
         initSmoothScroll();
