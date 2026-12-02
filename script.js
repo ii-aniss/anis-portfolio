@@ -120,20 +120,6 @@
         animate();
     }
 
-    function initTaButton() {
-        if (!taButton) return;
-        taButton.addEventListener('click', e => {
-            e.preventDefault();
-            const originalText = taButton.textContent;
-            taButton.textContent = 'Link pending...';
-            taButton.style.pointerEvents = 'none';
-            setTimeout(() => {
-                taButton.textContent = originalText;
-                taButton.style.pointerEvents = 'auto';
-            }, 2000);
-        });
-    }
-
     function initProjectCardTilt() {
         projectCards.forEach(card => {
             card.addEventListener('mousemove', e => {
@@ -207,7 +193,6 @@
         initContactForm();
         initScrollReveal();
         initAvatarComposite();
-        initTaButton();
         initProjectCardTilt();
         initNavbarScroll();
         initSmoothScroll();
